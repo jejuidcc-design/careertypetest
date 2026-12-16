@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>국제개발협력 진로 유형테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/*
+VOICE: 학생에게 말 거는 밝은 말투, 결과는 또박또박.
+IDEA: 부스에서 받는 나의 진로 프로필 카드.
+PICTURE: 시작은 캐릭터, 결과는 캐릭터 사진과 유형이 나란한 프로필.
+COLOUR and TYPE: 흰 카드, 유형마다 파스텔 띠 하나. 제목 Jua, 본문 IBM Plex Sans KR.
+LAYOUT: 모바일 한 열, 화면마다 한 가지 일.
+*/
+:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--ink:#16181d;--muted:#666b76;--line:#e6e8ef;--soft:#f5f6f9;--accent:#2f5bd8;--accent-soft:#eef2fd;--band:#dfe8ff;--tc:#2f5bd8;
+  --fd:"Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;
+  padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+#app{max-width:480px;margin:0 auto;background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 8px 30px -20px rgba(30,50,120,.35)}
+.pad{padding:22px 20px;display:flex;flex-direction:column;gap:18px}
+h1,h2{margin:0;font-family:var(--fd);font-weight:400;line-height:1.2;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.btn{appearance:none;border:0;border-radius:14px;min-height:54px;padding:14px 18px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:var(--accent);color:#fff;width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:focus-visible,.opt:focus-visible,.back:focus-visible,.sns a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* 시작 */
+.hero{position:relative}
+.hero img{display:block;width:100%;height:auto}
+.hero .hlogo{position:absolute;top:6.4%;left:50%;width:55%;transform:translateX(-50%)}
+.sub{text-align:center;display:flex;flex-direction:column;gap:4px;font-size:17px}
+.sub b{font-size:18px}
+
+/* 질문 */
+.top{display:flex;justify-content:space-between;align-items:center}
+.back{background:#fff;border:1px solid var(--line);border-radius:999px;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:0 14px;min-height:32px;display:inline-flex;align-items:center;gap:4px}
+.back:active{background:var(--soft)}
+.step{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.qimg{width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:16px;display:block;background:var(--soft)}
+.qno{color:var(--accent)}
+.qt{font-size:19px;font-weight:700;line-height:1.45;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{text-align:left;width:100%;padding:15px 16px;border-radius:14px;cursor:pointer;background:var(--card);border:1.5px solid var(--line);color:var(--ink);font:inherit;font-size:16px;line-height:1.5}
+.opt:hover,.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+
+/* 결과 */
+.rtitle{background:var(--band);padding:18px 20px;text-align:center}
+.rtitle h2{font-size:clamp(26px,7.4vw,32px);color:var(--tc)}
+.rimg{background:#fff;padding-top:16px}
+.rimg img{width:100%;height:auto;display:block}
+.rtop{text-align:center;display:flex;flex-direction:column;gap:6px}
+.rtop .lbl{font-size:14px;color:var(--muted);font-weight:700}
+.rtop h2{font-size:clamp(26px,7.4vw,32px);color:var(--tc)}
+.rtop .tag{font-family:var(--fd);font-size:clamp(20px,5.8vw,24px);line-height:1.35;color:var(--tc);background:linear-gradient(transparent 62%,var(--band) 62%);display:inline;padding:0 4px;text-wrap:balance}
+.rtop .tagw{margin:2px 0 4px}
+.rtop .intro{display:flex;flex-direction:column;gap:6px;font-size:15px;margin-top:8px}
+.profile{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:16px;align-items:center}
+.profile img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block;background:var(--soft)}
+.ptxt{display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.55}
+.ptxt .lbl{font-size:13px;color:var(--muted);font-weight:700}
+.ptxt h2{font-size:clamp(21px,6vw,25px);color:var(--tc)}
+.ptxt b{font-weight:700}
+.ptxt u{text-underline-offset:3px}
+.tie{font-size:13px;color:var(--muted);text-align:center;background:var(--soft);border-radius:10px;padding:8px}
+hr{border:0;height:4px;width:36px;border-radius:9px;background:var(--line);margin:0 auto}
+.sec{display:flex;flex-direction:column;gap:6px}
+.sec .h{font-weight:700}
+.sec .h span{font-weight:400}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:15px;color:#33363d}
+li::marker{color:var(--tc)}
+.box{background:var(--soft);margin:0 -20px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.box .h{font-weight:700}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 1.6em;align-items:center;gap:8px;font-size:14px}
+.bar .t{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:#c3cbe0;border-radius:99px}
+.bar.top span{font-weight:700}
+.bar.top .t i{background:var(--tc)}
+.bar b{text-align:right;font-weight:500;font-variant-numeric:tabular-nums}
+.promo{text-align:center;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.promo b{font-size:16px}
+.sns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.sns a{aspect-ratio:1/1;border-radius:16px;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 4px;text-align:center;font-weight:700;font-size:clamp(11px,3.4vw,14px);line-height:1.2;white-space:nowrap}
+.sns a:active{background:var(--soft)}
+.sns svg{width:40%;height:auto;flex:none}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(15,20,35,.6);display:flex;align-items:center;justify-content:center;padding:20px}
+.ovbox{background:#fff;border-radius:18px;padding:16px;max-width:440px;width:100%;max-height:90vh;display:flex;flex-direction:column;gap:12px}
+.ovh{text-align:center;font-weight:700}
+.ovbox img{width:100%;min-height:0;flex:1;object-fit:contain;border-radius:10px;border:1px solid var(--line);overflow:auto}
+.btn:disabled{opacity:.7}
+.capfoot{text-align:center;font-size:13px;color:var(--muted);margin-top:-4px}
+.toast{text-align:center;font-size:14px;color:var(--accent);min-height:1.4em;margin-top:-8px}
+.fade{animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}.progress i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+const ORDER = ["A","B","C","D","E"];
+/* 유형별 내용 — img는 유형마다 다른 사진으로 바꿀 수 있어요 */
+const TYPES = {
+  A:{name:"실천가형",tag:"행동으로 변화를 이끄는 리더",img:"img/A.jpg",band:"#ffe6d6",tc:"#e2672b",
+    intro:["A 유형은 문제를 발견하면 직접 행동으로 옮기는 실행력을 가진 사람들입니다.","이들은 <u><b>현장에서 직접 부딪히며</b></u> 변화를 만들어 가는 것을 중요하게 생각합니다."],
+    careers:"해외봉사단원, NGO 현장 활동가, 국제개발 현장사업 담당자 등",
+    cnotes:["개발도상국 현장에서 주민들과 함께 사업을 운영하는 역할에 적합합니다.","이들은 직접 경험하고 실천하면서 변화를 만들어 가는 데 중점을 둡니다."],
+    majors:"국제개발학, 사회복지학, 보건학 등",
+    skills:"실행력, 적응력, 체력, 영어 및 현지어 등",
+    snote:"봉사활동과 대외활동으로 현장 경험을 쌓으며, 낯선 환경에 적응하는 힘을 기를 수 있습니다."},
+  B:{name:"전략가형",tag:"데이터로 길을 설계하는 기획자",img:"img/B.jpg",band:"#dfe8ff",tc:"#2f5bd8",
+    intro:["B 유형은 자료를 분석하고 체계적으로 계획을 세우는 잠재력을 가진 사람들입니다.","이들은 <u><b>정확한 근거와 논리를 통해</b></u> 문제를 해결하는 것을 중요하게 생각합니다."],
+    careers:"개발협력 사업 기획자, 정책 연구원, 사업 평가 전문가 등",
+    cnotes:["국제개발 사업을 설계하고, 사업의 성과를 분석·평가하는 역할에 적합합니다.","이들은 데이터를 바탕으로 더 효과적인 해결 방법을 찾는 데 중점을 둡니다."],
+    majors:"경제학, 행정학, 통계학 등",
+    skills:"분석력, 논리적 사고, 문서 작성 능력, 영어 등",
+    snote:"통계와 자료를 다루는 수업에서 실력을 쌓으며, 체계적으로 계획하는 습관을 기를 수 있습니다."},
+  C:{name:"협력가형",tag:"협력으로 목표를 완성하는 조율가",img:"img/C.jpg",band:"#d9f0dc",tc:"#9b5fb0",
+    intro:["C 유형은 팀원들 간의 의견을 조정하고 협력하는 잠재력을 가진 사람들입니다.","이들은 <u><b>다른 사람들과의 협력을 통해</b></u> 목표를 달성하는 것을 중요하게 생각합니다."],
+    careers:"국제 교류 코디네이터, 국제 관계 담당자, 외교관 등",
+    cnotes:["다양한 국가나 문화 간의 의사소통과 협력을 촉진하는 역할에 적합합니다.","이들은 사람들 간의 관계를 조정하고, 협력을 통해 목표를 달성하는 데 중점을 둡니다."],
+    majors:"국제학, 사회학, 커뮤니케이션학 등",
+    skills:"커뮤니케이션 능력, 문화적 이해, 영어 및 제2외국어 등(예: 스페인어, 프랑스어) 등",
+    snote:"다양한 문화 간의 협력을 촉진하는 능력을 개발할 수 있는 학과에서 학습하며, 외교적 소통 기술을 강화할 수 있습니다."},
+  D:{name:"탐구가형",tag:"정보를 찾고 나누는 탐색가",img:"img/D.jpg",band:"#ece2ff",tc:"#7a4fd0",
+    intro:["D 유형은 정보를 찾아 정리하고 다른 사람에게 알기 쉽게 전달하는 잠재력을 가진 사람들입니다.","이들은 <u><b>정확한 정보를 통해</b></u> 세상의 문제를 알리는 것을 중요하게 생각합니다."],
+    careers:"국제개발 연구원, 국제 분야 기자, 세계시민교육 강사 등",
+    cnotes:["세계의 다양한 문제를 조사하고 그 내용을 사람들에게 전달하는 역할에 적합합니다.","이들은 깊이 있는 탐구와 쉬운 설명으로 사람들의 이해를 넓히는 데 중점을 둡니다."],
+    majors:"국제학, 언론정보학, 교육학 등",
+    skills:"정보 탐색 능력, 글쓰기·발표 능력, 영어 등",
+    snote:"국제 뉴스와 자료를 꾸준히 읽고 정리하며, 탐구한 내용을 발표하는 경험을 쌓을 수 있습니다."},
+  E:{name:"크리에이터형",tag:"새로운 아이디어로 변화를 만드는 창조가",img:"img/E.jpg",band:"#ffe0ee",tc:"#d23b8a",
+    intro:["E 유형은 새로운 아이디어로 사람들의 관심을 이끌어 내는 잠재력을 가진 사람들입니다.","이들은 <u><b>창의적인 방법을 통해</b></u> 세상의 문제를 해결하는 것을 중요하게 생각합니다."],
+    careers:"공익 캠페인 기획자, 소셜벤처 창업가, 적정기술 개발자 등",
+    cnotes:["세계 문제를 알리는 캠페인이나 콘텐츠를 기획하는 역할에 적합합니다.","이들은 기존과 다른 방식으로 문제를 바라보고 해결책을 만드는 데 중점을 둡니다."],
+    majors:"디자인학, 미디어학, 경영학 등",
+    skills:"창의력, 기획력, 콘텐츠 제작 능력, 영어 등",
+    snote:"공모전이나 캠페인 활동에 도전하며, 아이디어를 실제로 만들어 보는 경험을 쌓을 수 있습니다."}
+};
+
+const SNS = {
+  ig:"https://www.instagram.com/jjidcc_official",
+  bl:"https://blog.naver.com/jidcc",
+  yt:"https://www.youtube.com/@" + encodeURIComponent("제주국제개발협력센터")
+};
+
+const Q = [
+  ["친구들이랑 팀 활동을 할 때, 어떤 역할을 하고 싶어요?",
+   ["이번 프로젝트는 내가 캐리해 볼게!","잠깐, 마감이 언제까지지? 모이는 일정부터 먼저 짜볼까?","애들 의견 먼저 다 들어보고, 난 필요한 부분 맞춰서 서포트할게","어떤 자료가 필요해? 내가 믿을 만한 걸로 검색해서 정리해 둘게","와, 나 방금 좋은 생각이 났어! 이런 방법은 어때?"]],
+  ["학교에서 환경 보호 행사를 준비할 때, 무엇이 가장 중요해요?",
+   ["직접 행동으로 변화를 만드는 것","실태 자료부터 제대로 분석하고 순서대로 준비하는 것","여러 친구들과 함께 협력해서 행사를 진행하는 것","행사의 내용과 목적을 친구들이 쉽게 이해할 수 있게 설명하는 것","식상하지 않고 새로운 방식으로 해보는 것"]],
+  ["학급에서 토론이 열렸을 때, 어떻게 참여하고 싶어요?",
+   ["내가 정리한 거 먼저 발언하면서 토론을 주도해 볼게","감정 빼고 팩트와 논리에 맞춰서 조목조목 짚어볼게","양쪽 의견 다 들어보자. 중간에서 입장 차이 한번 좁혀볼게","내가 관련 기사랑 통계 찾아뒀거든? 근거 자료 공유할게","둘 다 말고, 양쪽 다 만족시킬 이런 방법은 어때?"]],
+  ["새로운 과제를 받았을 때, 어떻게 시작할 거예요?",
+   ["고민할 시간에 일단 바로 첫 줄부터 써보자!","제출기한 꼼꼼히 체크하고 날짜별로 쪼개서 해야지","너희는 어떻게 할 거야? 우리 같이 모여서 얘기해 보자","도움 될 만한 참고 자료나 사이트부터 먼저 검색해 봐야겠다","남들이랑 똑같이 하긴 싫은데, 색다른 컨셉으로 한번 해볼까?"]],
+  ["방학 동안 새로운 활동을 계획할 때, 어떤 것을 선택할래요?",
+   ["집에만 있지 말고 봉사든 대외활동이든 직접 몸으로 부딪쳐 봐야지!","이번 방학 목표는 컴활 자격증 취득이랑 내신 올리기에 집중할 거임","친구들이랑 다 같이 캠프나 여행 가서 추억 왕창 쌓고 싶어!","읽고 싶었던 책, 다큐, 영화, 드라마 싹 다 쌓아두고 다 볼거야","그동안 한 번도 안 해본 트렌디한 취미를 배워볼래"]],
+  ["'글로벌 시민, 세계시민'이란 단어를 들으면 어떤 행동이 떠오르나요?",
+   ["환경 캠페인 피켓 들고 광장으로 직접 나서는 행동","국제사회의 빈곤이나 분쟁 원인을 깊이 있게 연구하는 모습","친구들과 세계의 다양한 문제에 대해 이야기 하는 모습","국제사회 뉴스나 관련 영상을 찾아보는 모습","기발한 챌린지나 캠페인으로 전 세계 사람들의 시선을 사로잡는 모습"]],
+  ["내가 좋아하는 수업 방식은 어떤 거예요?",
+   ["앉아서 듣기만 하는 것보다 직접 몸으로 해보는 실습","선생님이 체계적으로 개념 설명해 주시고 생각할 시간 주는 수업","친구들이랑 왁자지껄 토론하고 다 같이 뭔가를 완성하는 수업","다양한 사례나 자료를 분석하고 정리해서 발표하는 수업","유튜브 브이로그, 챌린지 등 창의적 활동이 있는 수업"]],
+  ["친구가 힘들어할 때 나는 어떻게 도와줘요?",
+   ["무슨 일 있어? 내가 당장 도와줄 테니까 말만 해!","울지말고 차근차근 무슨 일인지 말해봐. 원인을 알아야 해결을 하지","혼자 끙끙 앓지 마. 우리 같이 방법 찾아보자","이런 상황에 도움 되는 방법 AI한테 물어보고 정리했어. 이거 한번 봐봐","일단 복잡한 생각 버려! 맛있는 거 먹고 덕질이나 콘서트 보러 가자"]],
+  ["내가 속한 동아리에서 다툼이 생겼어요, 어떻게 해결할까요?",
+   ["분위기 왜이래? 내가 분위기 한번 띄워볼게! 일단 인상부터 풀자!","감정 가라앉히고, 서로 뭐가 문제인지 종이에 적어보자","서로 서운했던 부분 있는거 같은데, 말해봐 내가 중간에서 다 들어줄게","잠깐 식히고 이 릴스 한번 봐봐. 지금 우리 상황에 딱 와닿아","아! 일단 다 같이 엽떡이나 먹으러 가자, 가서 풀자!"]],
+  ["기후 환경에 대한 책을 읽는다면, 어떤 제목의 책을 읽겠어요?",
+   ["지금 바로 실천하라, 지구를 지키는 법","숫자가 말해주는 기후환경의 진실","우리 함께하면 바꿀 수 있어요","기후위기, 당신이 알려야 하는 현실","2050년 지구를 위한 기발한 상상들"]]
+];
+
+const ICON = {
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f58529"/><stop offset=".5" stop-color="#dd2a7b"/><stop offset="1" stop-color="#8134af"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#igg)"/><circle cx="12" cy="12" r="4" stroke="url(#igg)"/><circle cx="17.5" cy="6.5" r="1.2" fill="#c13584"/></svg>',
+  yt:'<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#ff0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>',
+  bl:'<svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="16" rx="4" fill="#03c75a"/><path d="M12 19l-2 3-1-3" fill="#03c75a"/><text x="12" y="15" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Arial">blog</text></svg>'
+};
+
+const app = document.getElementById("app");
+let idx = 0, answers = [], orders = [];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function renderStart(){
+  app.innerHTML = `<div class="fade">
+    <div class="hero"><img src="img/hero.jpg" alt="국제협력 진로 유형 테스트"><img class="hlogo" src="img/logo.png" alt="제주국제개발협력센터"></div>
+    <div class="pad">
+      <div class="sub">
+        <p>🌐 국제협력? 국제기구 진출? NGO?</p>
+        <b>나에게 어울리는 진로 유형은?</b>
+      </div>
+      <button class="btn" id="go">지금 테스트 시작</button>
+      <p class="small muted" style="text-align:center">총 10문항 · 약 2분</p>
+    </div>
+  </div>`;
+  document.getElementById("go").onclick = () => { idx = 0; answers = []; orders = Q.map(() => shuffle(ORDER)); renderQ(); };
+  window.scrollTo({top:0});
+}
+
+function renderQ(){
+  const [text, opts] = Q[idx];
+  app.innerHTML = `<div class="pad fade">
+    <div class="top"><button class="back" id="back">← 이전</button><span class="step">${idx+1} / ${Q.length}</span></div>
+    <div class="progress"><i style="width:${((idx+1)/Q.length)*100}%"></i></div>
+    <p class="qt"><span class="qno">Q${idx+1}.</span> ${esc(text)}</p>
+    <img class="qimg" src="img/q${idx+1}.jpg" alt="" onerror="this.onerror=null;this.src='img/q.jpg'">
+    <div class="opts">${orders[idx].map(k => `<button class="opt${answers[idx]===k?" sel":""}" data-k="${k}">${esc(opts[ORDER.indexOf(k)])}</button>`).join("")}</div>
+  </div>`;
+  document.getElementById("back").onclick = () => { if (idx) { idx--; renderQ(); } else renderStart(); };
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    answers[idx] = b.dataset.k; b.classList.add("sel");
+    setTimeout(() => { if (idx < Q.length - 1) { idx++; renderQ(); } else renderResult(); }, 150);
+  });
+  window.scrollTo({top:0});
+}
+
+function renderResult(){
+  const score = Object.fromEntries(ORDER.map(k => [k, 0]));
+  answers.forEach(k => score[k]++);
+  const max = Math.max(...ORDER.map(k => score[k]));
+  const tops = ORDER.filter(k => score[k] === max);
+  const k = tops[0], t = TYPES[k];
+  const tie = tops.slice(1).map(x => `${x} 유형(${TYPES[x].name})`).join(", ");
+  app.style.setProperty("--band", t.band);
+  app.style.setProperty("--tc", t.tc);
+  const bars = ORDER.slice().sort((a,b) => score[b]-score[a]).map(x =>
+    `<div class="bar${score[x]===max?" top":""}"><span>${x}. ${TYPES[x].name}</span><div class="t"><i style="width:${score[x]*10}%"></i></div><b>${score[x]}</b></div>`).join("");
+  app.innerHTML = `<div class="fade">
+    <div id="cap">
+    <div class="rtitle"><h2>${k}. ${t.name}</h2></div>
+    <div class="rimg"><img src="${t.img}" alt="${k} 유형 ${t.name}: ${t.tag}"></div>
+    <div class="pad">
+      <div class="rtop">
+        <p class="tagw"><span class="tag">${t.tag}</span></p>
+        <div class="intro"><p><b>${t.intro[0]}</b></p><p>${t.intro[1]}</p></div>
+      </div>
+      ${tie ? `<p class="tie">${tie} 성향도 똑같이 나왔어요!</p>` : ""}
+      <div class="sec">
+        <p class="h">😊 진로 제안: <span>${t.careers}</span></p>
+        <ul>${t.cnotes.map(s=>`<li>${s}</li>`).join("")}</ul>
+      </div>
+      <div class="sec"><p class="h">👍 학과 추천: <span>${t.majors}</span></p></div>
+      <div class="sec">
+        <p class="h">💪 필요 소양: <span>${t.skills}</span></p>
+        <ul><li>${t.snote}</li></ul>
+      </div>
+      <div class="box"><p class="h">📊 나의 유형 분포</p>${bars}</div>
+      <p class="capfoot">국제개발협력 진로 유형테스트 · 제주국제개발협력센터</p>
+    </div>
+    </div>
+    <div class="pad">
+      <div class="promo">
+        <p>🌏 국제개발협력에 대해 계속 알고 싶다면?</p>
+        <p>✨ 진로를 위한 꿀팁, 교육 소식, 이벤트까지</p>
+        <b>제주국제개발협력센터를 팔로우하세요! 💙</b>
+        <div class="sns">
+          <a class="ig" href="${SNS.ig}" target="_blank" rel="noopener" aria-label="인스타그램">${ICON.ig}<span>인스타그램</span></a>
+          <a class="yt" href="${SNS.yt}" target="_blank" rel="noopener" aria-label="유튜브">${ICON.yt}<span>유튜브</span></a>
+          <a class="bl" href="${SNS.bl}" target="_blank" rel="noopener" aria-label="네이버 블로그">${ICON.bl}<span>네이버 블로그</span></a>
+        </div>
+      </div>
+      <div class="row"><button class="btn" id="save">결과 저장하기</button><button class="btn ghost" id="again">다시 하기</button></div>
+      <p class="toast" id="toast" aria-live="polite"></p>
+    </div>
+  </div>`;
+  document.getElementById("again").onclick = () => { app.style.removeProperty("--band"); app.style.removeProperty("--tc"); renderStart(); };
+  const saveBtn = document.getElementById("save");
+  saveBtn.onclick = async () => {
+    const toast = document.getElementById("toast");
+    if (saveBtn.disabled) return;
+    saveBtn.disabled = true; saveBtn.textContent = "이미지 만드는 중…"; toast.textContent = "";
+    try {
+      const canvas = await html2canvas(document.getElementById("cap"), {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false});
+      const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
+      const fname = `국제개발협력_진로유형_${k}_${t.name}.png`;
+      let done = false;
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent));
+      if (blob && isMobile && navigator.canShare) {
+        const file = new File([blob], fname, {type: "image/png"});
+        if (navigator.canShare({files: [file]})) {
+          try { await navigator.share({files: [file]}); toast.textContent = "공유 화면에서 '이미지 저장'을 눌러 주세요"; done = true; }
+          catch (e) { if (e && e.name === "AbortError") { toast.textContent = "저장을 취소했어요"; done = true; } }
+        }
+      }
+      if (!done && blob && !isMobile) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a"); a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        toast.textContent = "결과 이미지를 저장했어요"; done = true;
+      }
+      if (!done) showImage(canvas.toDataURL("image/png"));
+    } catch (e) {
+      toast.textContent = "이미지를 만들지 못했어요. 화면을 캡처해 주세요";
+    } finally {
+      saveBtn.disabled = false; saveBtn.textContent = "결과 저장하기";
+    }
+  };
+  window.scrollTo({top:0});
+}
+
+function showImage(src){
+  const ov = document.createElement("div");
+  ov.className = "ov";
+  ov.innerHTML = `<div class="ovbox"><p class="ovh">이미지를 길게 눌러 저장하세요</p><img alt="나의 진로 유형 결과 이미지"><button class="btn ghost" type="button">닫기</button></div>`;
+  ov.querySelector("img").src = src;
+  ov.querySelector("button").onclick = () => ov.remove();
+  ov.onclick = e => { if (e.target === ov) ov.remove(); };
+  document.body.appendChild(ov);
+}
+
+renderStart();
+}
+</script>
+</body>
+</html>
